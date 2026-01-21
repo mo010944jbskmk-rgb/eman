@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أغلى إيمان ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;800&family=Amiri:ital@1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-pink: #ff4d6d;
+            --glass-white: rgba(255, 255, 255, 0.2);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: 'Cairo', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* خلفية صور فورينا المتحركة */
+        .bg-slider {
+            position: fixed; inset: 0;
+            z-index: -1;
+            background-color: #000;
+        }
+
+        .bg-img {
+            position: absolute; inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            filter: brightness(0.6) blur(2px);
+            transform: scale(1.05);
+        }
+
+        .bg-img.active { opacity: 1; }
+
+        /* الكارت الزجاجي */
+        .card {
+            background: var(--glass-white);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 35px 20px;
+            width: 85%; max-width: 420px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            z-index: 10;
+        }
+
+        h2 { color: #fff; font-size: 26px; margin-bottom: 20px; text-shadow: 2px 2px 5px rgba(0,0,0,0.3); }
+        p { font-size: 19px; line-height: 1.6; color: #fff; text-shadow: 1px 1px 3px rgba(0,0,0,0.3); }
+
+        .step { display: none; animation: slideIn 0.6s ease; }
+        .step.active { display: block; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* الأزرار */
+        .btn {
+            background: #fff; color: var(--main-pink);
+            border: none; padding: 12px 30px; margin: 10px;
+            border-radius: 50px; font-weight: 800; cursor: pointer;
+            transition: 0.3s; font-size: 17px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .btn:hover { background: var(--main-pink); color: #fff; transform: translateY(-3px); }
+        .btn-outline { background: transparent; border: 2px solid #fff; color: #fff; }
+
+        #noBtn { position: relative; }
+
+        .big-heart { font-size: 75px; cursor: pointer; animation: pulse 1.5s infinite; display: inline-block; margin: 20px 0; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+        /* صفحة التحميل */
+        #loader {
+            position: fixed; inset: 0; background: #ffafbd;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 1000; transition: 1s;
+        }
+        .heart-loader { width: 50px; height: 50px; background: #fff; transform: rotate(45deg); animation: beat 1s infinite; position: relative; }
+        .heart-loader::before, .heart-loader::after { content: ""; width: 50px; height: 50px; background: #fff; border-radius: 50%; position: absolute; }
+        .heart-loader::before { left: -25px; } .heart-loader::after { top: -25px; }
+        @keyframes beat { 0%, 100% { transform: rotate(45deg) scale(0.8); } 50% { transform: rotate(45deg) scale(1.1); } }
+    </style>
+</head>
+<body>
+
+<div id="loader">
+    <div class="heart-loader"></div>
+    <p style="margin-top:40px; color: #fff; font-weight: bold; font-size: 20px;">ثانية واحدة يا إيمان.. ❤️</p>
+</div>
+
+<div class="bg-slider">
+    <div class="bg-img active" style="background-image: url('https://wallpapercave.com/wp/wp12810842.jpg');"></div>
+    <div class="bg-img" style="background-image: url('https://images8.alphacoders.com/133/1331006.png');"></div>
+    <div class="bg-img" style="background-image: url('https://images2.alphacoders.com/132/1326463.png');"></div>
+</div>
+
+<div class="card">
+    <div id="s1" class="step active">
+        <h2>أهلاً يا إيمان ✨</h2>
+        <p>الرحلة دي 17 مرحلة معمولة ليكي مخصوص.. مستعدة نضحك ونحب شوية؟</p>
+        <button class="btn" onclick="go(2)">يلا نبدأ 😍</button>
+    </div>
+
+    <div id="s2" class="step">
+        <h2>سؤال للأذكياء 🧠</h2>
+        <p>مين الشخص اللي مبيفكرش في أي حاجة في يومه غير فيكي؟</p>
+        <button class="btn" onclick="go(3)">أحمد طبعاً 🤴</button>
+        <button class="btn btn-outline" onclick="alert('ركزي يا إيمي.. مفيش غير أحمد!')">مش عارفة</button>
+    </div>
+
+    <div id="s3" class="step">
+        <h2>طب احلفي! ✋</h2>
+        <p>قولي "والله العظيم بحب أحمد".. حلفتي؟</p>
+        <button class="btn" onclick="go(4)">والله العظيم بحبه 🙊</button>
+    </div>
+
+    <div id="s4" class="step">
+        <h2>لو طلب عيونك؟ 👁️</h2>
+        <p>هتديهم له ولا هتبخلي عليه؟ 😂</p>
+        <button class="btn" onclick="go(5)">فداه عيوني 👀</button>
+    </div>
+
+    <div id="s5" class="step">
+        <h2>اختبار سرعة! 🏃‍♀️</h2>
+        <p>حاولي تدوسي "مش بحبه" لو شاطرة!</p>
+        <div style="height: 100px;">
+            <button class="btn" onclick="go(6)">بحبه وخلاص! 🥰</button>
+            <button class="btn btn-outline" id="noBtn" onmouseover="moveBtn()">مش بحبه 😜</button>
+        </div>
+    </div>
+
+    <div id="s6" class="step">
+        <h2>شطورة يا قلبي 😂</h2>
+        <p>الزرار هرب لوحده.. المهم، إنتي عارفة إن ضحكتك دي هي اللي منورة حياة أحمد؟</p>
+        <button class="btn" onclick="go(7)">عارفة ودلوعة 😌</button>
+    </div>
+
+    <div id="s7" class="step">
+        <h2>وحشك ولا لاء؟ 🥺</h2>
+        <p>بصراحة ومن غير كسوف..</p>
+        <button class="btn" onclick="go(8)">وحشني أوي ❤️</button>
+        <button class="btn btn-outline" onclick="go(8)">شوية صغنتين 🤏</button>
+    </div>
+
+    <div id="s8" class="step">
+        <h2>بصي في السقف كدة..</h2>
+        <p>شايفة إيه؟</p>
+        <button class="btn" onclick="go(9)">مش شايفة حاجة!</button>
+    </div>
+
+    <div id="s9" class="step">
+        <h2>بالظبط! 🤷‍♂️</h2>
+        <p>دي حياتي من غيرك يا إيمان.. سودة وفاضية! شفتي قيمتك؟</p>
+        <button class="btn" onclick="go(10)">يا بكاش يا أحمد 😂</button>
+    </div>
+
+    <div id="s10" class="step">
+        <h2>طب ندخل في الجد.. 💍</h2>
+        <p>مستعدة تكملي الرحلة دي للنهاية؟</p>
+        <button class="btn" onclick="go(11)">مستعدة يا حبيبي ❤️</button>
+    </div>
+
+    <div id="s11" class="step">
+        <h2>تخيلي.. ✨</h2>
+        <p>لو العمر كله قدامنا، نعيشه في حب وهدوء ودلع؟</p>
+        <button class="btn" onclick="go(12)">يا ريت طبعاً 😍</button>
+    </div>
+
+    <div id="s12" class="step">
+        <h2>أوعديني.. 🤝</h2>
+        <p>إنك هتفضلي دايماً سندي وحبيبتي مهما حصل؟</p>
+        <button class="btn" onclick="go(13)">أوعدك يا أغلى حد 💖</button>
+    </div>
+
+    <div id="s13" class="step">
+        <h2>قربنا للنهاية.. 🌸</h2>
+        <p>أحمد مخبي ليكي سر في الخطوة اللي جاية..</p>
+        <button class="btn" onclick="go(14)">عايزة أعرفه! 🔥</button>
+    </div>
+
+    <div id="s14" class="step">
+        <h2>السر هو:</h2>
+        <p>"يا إيمان.. إنتي أول وأخر حب حقيقي دخل قلبي." 🥺</p>
+        <button class="btn" onclick="go(15)">كلامك لمس قلبي 😭❤️</button>
+    </div>
+
+    <div id="s15" class="step">
+        <h2>ممنوع الدموع! 😍</h2>
+        <p>دوسي على "نبض قلبي" عشان تشوفي المفاجأة الأخيرة..</p>
+        <span class="big-heart" onclick="go(16)">❤️</span>
+    </div>
+
+    <div id="s16" class="step">
+        <h2>إيمان.. إنتي برنسيسة قلبي 👸</h2>
+        <p>أحمد بيحبك بجد ومستحيل يفرط فيكي أبداً.</p>
+        <button class="btn" onclick="go(17)">وأنا كمان بحبك 🥰</button>
+    </div>
+
+    <div id="s17" class="step">
+        <h2 style="font-family: 'Amiri', serif;">أحبكِ يا إيمان ❤️</h2>
+        <div style="background: rgba(255,255,255,0.15); padding: 25px; border-radius: 20px;">
+            <p id="quoteText" style="font-style: italic; font-size: 22px;"></p>
+        </div>
+        <button class="btn" onclick="location.reload()">أعيدي الرحلة يا أميرتي 😍</button>
+    </div>
+</div>
+
+<script>
+    // تغيير الصور في الخلفية
+    let currentImg = 0;
+    const imgs = document.querySelectorAll('.bg-img');
+    setInterval(() => {
+        imgs[currentImg].classList.remove('active');
+        currentImg = (currentImg + 1) % imgs.length;
+        imgs[currentImg].classList.add('active');
+    }, 5000);
+
+    window.onload = () => {
+        setTimeout(() => { document.getElementById('loader').style.opacity = '0'; 
+        setTimeout(() => document.getElementById('loader').style.display='none', 800); }, 2000);
+    };
+
+    function go(n) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('s' + n).classList.add('active');
+        if(n === 17) showFinal();
+    }
+
+    function moveBtn() {
+        const btn = document.getElementById('noBtn');
+        const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+        btn.style.position = 'fixed'; btn.style.left = x + 'px'; btn.style.top = y + 'px';
+    }
+
+    function showFinal() {
+        const quotes = [
+            "أنتِ لستِ مجرد حب، أنتِ الروح التي أتنفسها يا إيمان.",
+            "إيمان.. أنتِ النعمة التي أشكر الله عليها كل يوم.",
+            "أعدكِ أن أكون لكِ السند الذي لا يميل، والحب الذي لا ينتهي.",
+            "أحبكِ بكل ما أملك من نبض يا إيمى."
+        ];
+        document.getElementById('quoteText').innerText = quotes[Math.floor(Math.random() * quotes.length)];
+    }
+</script>
+</body>
+</html>
